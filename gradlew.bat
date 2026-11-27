@@ -1,0 +1,12 @@
+@echo off
+rem Project bootstrap for Gradle 8.11.1. See README for the official wrapper note.
+setlocal
+set "APP_HOME=%~dp0"
+if defined JAVA_HOME (
+  set "JAVA_EXE=%JAVA_HOME%\bin\java.exe"
+) else (
+  set "JAVA_EXE=java.exe"
+)
+cd /d "%APP_HOME%"
+"%JAVA_EXE%" -cp "%APP_HOME%gradle\wrapper\gradle-wrapper.jar" org.gradle.wrapper.GradleWrapperMain %*
+exit /b %ERRORLEVEL%

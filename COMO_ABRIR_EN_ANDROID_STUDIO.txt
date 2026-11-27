@@ -1,0 +1,17 @@
+ZELDA EXPLORER - AVANCE DE MOVIL I (5 PANTALLAS)
+
+1) Extraer TODO el ZIP.
+2) Android Studio > Open (o File > Open).
+3) Seleccionar la carpeta Zelda_Movil1_Avance_5_Pantallas, la que tiene settings.gradle.kts.
+4) Configurar Android SDK API 35 y Gradle JDK 17 si Android Studio lo solicita.
+5) Sync Project with Gradle Files (necesita Internet para descargar dependencias).
+6) Tools > Device Manager > crear/iniciar emulador.
+7) Elegir app en la barra y pulsar Run.
+
+PANTALLAS: Inicio, Juegos, Personajes, Mazmorras y Detalles.
+DETALLES: No aparece como botón de la barra inferior. Se abre al tocar un elemento de las listas.
+
+El ZIP incluye un lanzador Gradle no oficial compatible con Java 17, no el Wrapper JAR oficial.
+No se ha compilado/ejecutado en Android Studio aquí; si te marca error, revisa el mensaje de Gradle.
+
+Consulta README.md para información técnica.
