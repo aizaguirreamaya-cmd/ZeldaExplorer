@@ -1,3 +1,4 @@
+
 package com.example.navegacion.data.translation
 
 import com.google.mlkit.nl.translate.TranslateLanguage
@@ -6,32 +7,55 @@ import com.google.mlkit.nl.translate.TranslatorOptions
 
 object TextTranslator {
 
+    private val options = TranslatorOptions.Builder()
+        .setSourceLanguage(TranslateLanguage.ENGLISH)
+        .setTargetLanguage(TranslateLanguage.SPANISH)
+        .build()
+
+    private val translator by lazy {
+        Translation.getClient(options)
+    }
+
+    private val cache = mutableMapOf<String, String>()
+
+    private val modelTask by lazy {
+        translator.downloadModelIfNeeded()
+    }
+
     fun translate(
         text: String,
         onResult: (String) -> Unit
     ) {
-        val options = TranslatorOptions.Builder()
-            .setSourceLanguage(TranslateLanguage.ENGLISH)
-            .setTargetLanguage(TranslateLanguage.SPANISH)
-            .build()
 
-        val translator = Translation.getClient(options)
+        if (text.isBlank()) {
+            onResult(text)
+            return
+        }
 
-        translator.downloadModelIfNeeded()
+        cache[text]?.let {
+            onResult(it)
+            return
+        }
+
+        modelTask
             .addOnSuccessListener {
+
                 translator.translate(text)
+
                     .addOnSuccessListener { translatedText ->
+
+                        cache[text] = translatedText
+
                         onResult(translatedText)
-                        translator.close()
                     }
+
                     .addOnFailureListener {
                         onResult(text)
-                        translator.close()
                     }
             }
+
             .addOnFailureListener {
                 onResult(text)
-                translator.close()
             }
     }
 }
